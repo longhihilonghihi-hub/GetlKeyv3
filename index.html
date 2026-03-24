@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LongHiHi Secure Key</title>
+
+<style>
+:root{
+  --main:#ff2a2a;
+  --bg:#000;
+  --card:#141414;
+  --text:#fff;
+}
+
+body{
+  margin:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:sans-serif;
+}
+
+.card{
+  padding:20px;
+  border:2px solid var(--main);
+  border-radius:15px;
+  background:var(--card);
+  text-align:center;
+  width:320px;
+}
+
+.key{
+  margin:15px 0;
+  padding:10px;
+  border:1px solid var(--main);
+  border-radius:10px;
+  background:#111;
+  word-break:break-all;
+  font-family:monospace;
+}
+
+button{
+  padding:10px;
+  border:none;
+  background:var(--main);
+  color:black;
+  cursor:pointer;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>LongHiHi</h2>
+
+  <div id="key" class="key">Loading...</div>
+  <button onclick="copyKey()">COPY</button>
+
+</div>
+
+<script>
+
+// ===== KÝ TỰ ĐẶC BIỆT =====
+const chars = "#&÷@)|\";-";
+
+// ===== XÁO TRỘN =====
+function shuffle(str){
+  return str.split('').sort(() => Math.random()-0.5).join('');
+}
+
+// ===== BASE =====
+function createBase(){
+  let s = "";
+  for(let i=0;i<4;i++){
+    s += chars[Math.floor(Math.random()*chars.length)];
+  }
+  return s;
+}
+
+// ===== TẠO KEY =====
+function genKey(){
+  let base = createBase();
+
+  let p1 = shuffle(base);
+  let p2 = shuffle(base);
+  let p3 = shuffle(base);
+
+  let p4 = createBase();
+
+  return `LongHiHi-${p1}-${p2}-${p3}-${p4}`;
+}
+
+// ===== LẤY KEY RIÊNG =====
+function getKey(){
+  let saved = localStorage.getItem("secureKey");
+
+  if(saved) return saved;
+
+  let key = genKey();
+  localStorage.setItem("secureKey", key);
+
+  return key;
+}
+
+// ===== HIỂN THỊ =====
+function load(){
+  let key = getKey();
+  document.getElementById("key").innerText = key;
+}
+
+// ===== COPY =====
+function copyKey(){
+  navigator.clipboard.writeText(
+    document.getElementById("key").innerText
+  );
+}
+
+// RUN
+load();
+
+</script>
+
+</body>
+</html>
